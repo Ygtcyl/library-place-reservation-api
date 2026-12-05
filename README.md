@@ -1,4 +1,6 @@
-# LPM_APP2 - Library Place Management System
+# Library Place Reservation — REST API
+
+> Part 2 of a three-stage project: [JavaFX desktop app](https://github.com/Ygtcyl/library-place-reservation-javafx) → **Spring Boot REST API** → [Full-stack React app](https://github.com/Ygtcyl/library-place-reservation-fullstack)
 
 A Spring Boot REST API application for managing library places (rooms), students, and reservations. This application demonstrates a layered architecture with Controllers, DTOs, Services, Repositories, and Exception Handling.
 
@@ -83,8 +85,10 @@ Centralized error handling across the application.
 ### Prerequisites
 - PostgreSQL 12+ running on `localhost:5432`
 - Database: `lpm_db`
-- Username: `postgres`
-- Password: `yourpassword`
+- Connection settings are read from environment variables (defaults in brackets):
+  - `DB_URL` (`jdbc:postgresql://localhost:5432/lpm_db`)
+  - `DB_USERNAME` (`postgres`)
+  - `DB_PASSWORD` (`postgres`)
 
 ### Auto-initialization
 The application automatically:
@@ -177,7 +181,8 @@ http://localhost:8080
 
 ### Start Application
 ```bash
-./mvnw spring-boot:run
+cd LPM_APP2
+DB_PASSWORD=your_password ./mvnw spring-boot:run
 ```
 
 Application runs on: `http://localhost:8080`
